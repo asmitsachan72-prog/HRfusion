@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HRFusion Core | Elite Workforce Management</title>
+    <meta name="description"
+        content="HRFusion v2.0 - The future of human capital management. Precision-engineered for modern enterprises.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js kept for potential future metrics, though heatmap is custom -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Global Error Interceptor for Diagnostics -->
+    <script>
+        window.addEventListener('error', function(e) {
+            console.error("Diagnostic Error Captured:", e);
+            function showDiagnostics() {
+                const appEl = document.getElementById('app');
+                if (appEl) {
+                    appEl.innerHTML = `
+                        <div style="background:#0f172a; color:#f43f5e; padding:32px; font-family:'JetBrains Mono', monospace; border-radius:16px; margin:40px auto; max-width:800px; border:1px solid rgba(244,63,94,0.2); box-shadow:0 10px 25px -5px rgba(0,0,0,0.5);">
+                            <h3 style="margin-top:0; color:#f43f5e; font-size:1.4rem; display:flex; align-items:center; gap:10px;"><i class="fas fa-exclamation-triangle"></i> System Diagnostics Alert</h3>
+                            <p style="color:#e2e8f0; font-size:1.05rem; line-height:1.6;">An error occurred during application runtime initialization. This is commonly caused by stale browser cache.</p>
+                            <div style="background:rgba(0,0,0,0.3); padding:16px; border-radius:8px; border:1px solid rgba(255,255,255,0.05); margin:20px 0;">
+                                <p style="margin:0 0 8px 0;"><strong>Error Message:</strong> <span style="color:#fda4af;">${e.message || 'Unknown Runtime Error'}</span></p>
+                                <p style="margin:0 0 8px 0;"><strong>Source File:</strong> <span style="color:#38bdf8;">${e.filename || 'Unknown File'}</span></p>
+                                <p style="margin:0;"><strong>Line Position:</strong> <span style="color:#fbbf24;">${e.lineno !== undefined ? e.lineno : 'N/A'}:${e.colno !== undefined ? e.colno : 'N/A'}</span></p>
+                            </div>
+                            <p style="color:#94a3b8; font-size:0.9rem; margin-bottom:0;">👉 <strong>Action Required:</strong> Please perform a hard-reload of the page to refresh the script files: press <strong>Cmd + Shift + R</strong> (macOS) or <strong>Ctrl + F5</strong> (Windows/Linux).</p>
+                        </div>
+                    `;
+                }
+            }
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', showDiagnostics);
+            } else {
+                showDiagnostics();
+            }
+        });
+    </script>
+</head>
+
+<body>
+    <div id="app" class="app-container">
+        <!-- Dashboard Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-microchip"></i>
+                    <span>HR<span>Fusion</span></span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active" data-page="dashboard">
+                        <i class="fas fa-rocket"></i>
+                        <span>Intelligence</span>
+                    </li>
+                    <li data-page="employees">
+                        <i class="fas fa-fingerprint"></i>
+                        <span>Workforce</span>
+                    </li>
+                    <li data-page="attendance">
+                        <i class="fas fa-clock-rotate-left"></i>
+                        <span>Presence</span>
+                    </li>
+                    <li data-page="leaves">
+                        <i class="fas fa-calendar-minus"></i>
+                        <span>Time-Off</span>
+                    </li>
+                    <li data-page="payroll">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Finance</span>
+                    </li>
+                    <li data-page="performance">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Performance</span>
+                    </li>
+                    <li data-page="training">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>Training</span>
+                    </li>
+                    <li data-page="grievance">
+                        <i class="fas fa-headset"></i>
+                        <span>Helpdesk</span>
+                    </li>
+                    <li data-page="settings">
+                        <i class="fas fa-sliders-h"></i>
+                        <span>Settings</span>
+                    </li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <img id="userAvatar" src="https://ui-avatars.com/api/?name=Executive+Admin&background=0ea5e9&color=fff&bold=true"
+                        alt="User">
+                    <div class="user-info">
+                        <p class="user-name" id="userNameDisplay">Executive Admin</p>
+                        <p class="user-role" id="userRoleDisplay">System Architect</p>
+                    </div>
+                    <button id="logoutBtn" style="margin-left: auto; background:none; border:none; cursor:pointer; color: var(--accent); font-size: 1.2rem;" title="Sign Out">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Execution Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="search-bar">
+                    <i class="fas fa-terminal"></i>
+                    <input type="text" placeholder="Command search...">
+                </div>
+                <div class="top-bar-actions">
+                    <div class="live-datetime" id="liveDateTime" style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; padding: 6px 12px; background: rgba(255,255,255,0.05); border-radius: 8px; border: 1px solid var(--border); color: var(--text-muted); display: flex; align-items: center; gap: 8px;">
+                        <i class="fas fa-calendar-alt text-primary"></i>
+                        <span>Loading Temporal Data...</span>
+                    </div>
+                    <!-- Removed Currency Selector (Locked to INR) -->
+                    <button class="notif-btn" id="notifBtn">
+                        <i class="fas fa-bolt"></i>
+                        <span class="badge"></span>
+                    </button>
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div id="page-content" class="content-body">
+                <!-- Data injection point -->
+                <div class="loader-container">
+                    <div class="loader"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Interface Modals -->
+    <div id="modal-container" class="modal-overlay hidden">
+        <div class="modal-content">
+            <!-- Dynamic content -->
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
